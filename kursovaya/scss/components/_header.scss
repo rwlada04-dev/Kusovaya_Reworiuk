@@ -1,0 +1,390 @@
+@use '../abstracts' as *;
+
+.header {
+  position: relative;
+  background: $c-white;
+
+  &__row {
+    @include container;
+    display: flex;
+    align-items: flex-start;
+    height: 122px;
+    padding-top: 38px;
+  }
+
+  &__logo { margin: -8px 134px 0 0; flex: none; }
+  &__logo-img { width: 260px; height: 62px; }
+  &__burger { display: none; }
+
+  @include until($bp-tablet) {
+    &__logo { margin-right: 24px; }
+  }
+
+  @include until($bp-tablet-small) {
+    &__logo { margin-right: 12px; }
+    &__logo-img { width: 190px; }
+  }
+
+  @include until($bp-mobile) {
+    &__row {
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      padding-top: 0;
+    }
+
+    &__logo { margin: 0; }
+    &__logo-img { width: 220px; height: auto; }
+    &__burger { @include icon-button('burger'); display: block; background-size: 24px; background-origin: padding-box; }
+    &__burger[aria-expanded='true'] { background-image: url('#{$img}/icons/close.svg'); }
+  }
+}
+
+.topbar {
+  background: $c-bg;
+  font-size: 13px;
+  line-height: normal;
+  font-weight: 500;
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: flex-start;
+    height: 26px;
+    padding-top: 5px;
+    white-space: nowrap;
+  }
+
+  &__city {
+    @include icon-before('city', 16px);
+    display: flex;
+    gap: 2px;
+    width: 254px;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 20.7px;
+    color: $c-muted;
+  }
+
+  &__link {
+    @include hover { color: $c-blue; }
+
+    &--accent { color: $c-orange; font-weight: 600; }
+  }
+
+  &__phone {
+    @include icon-before('clock', 16px) { margin-top: 1px; }
+    display: flex;
+    gap: 6px;
+    margin: -1px 0 0 auto;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+  }
+
+  &__call {
+    margin-left: 20px;
+    color: $c-blue-link;
+
+    @include hover { color: $c-blue; }
+  }
+
+  @include until($bp-tablet) {
+    &__city { width: auto; margin-right: 20px; }
+    &__nav { gap: 12px; min-width: 0; margin-right: 12px; overflow: hidden; }
+    &__call { margin-left: 12px; }
+  }
+
+  @include until($bp-tablet-small) {
+    &__link:nth-child(n + 4) { display: none; }
+  }
+
+  @include until($bp-mobile) { display: none; }
+}
+
+.search {
+  @include icon-before('search', 20px);
+  display: flex;
+  align-items: center;
+  gap: 12.5px;
+  width: 518px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px 0 13px;
+  border: 1px solid $c-line;
+  border-radius: $radius;
+
+  &:focus-within { border-color: $c-blue; }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    color: $c-text;
+
+    &::placeholder { color: $c-muted; }
+  }
+
+  @include until($bp-tablet) { flex: 1; width: auto; }
+  @include until($bp-mobile) { display: none; }
+}
+
+.icon-btn {
+  margin-left: 10px;
+
+  &--favorite { @include icon-button('heart'); }
+  &--compare { @include icon-button('compare'); }
+
+  &--cart {
+    @include reset-btn;
+    @include icon-before('cart', 22px, 19px);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: none;
+    width: 146px;
+    height: 46px;
+    padding: 13px 0 0 11px;
+    border: 1px solid $c-line;
+    border-radius: $radius;
+    text-align: left;
+  }
+
+  &__text {
+    margin-top: -6px;
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.26px;
+    white-space: nowrap;
+    color: $c-muted;
+  }
+
+  &__note {
+    display: block;
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 400;
+    letter-spacing: 0.22px;
+    color: $c-pale;
+  }
+
+  @include hover { border-color: $c-orange; background-color: #fff4f0; }
+
+  @include until($bp-tablet-small) {
+    &--cart { width: 46px; }
+    &__text { display: none; }
+  }
+
+  @include until($bp-mobile) { display: none; }
+}
+
+.nav {
+  background: $c-blue;
+  color: $c-white;
+  font-size: 14px;
+  line-height: normal;
+  font-weight: 500;
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    height: 52px;
+  }
+
+  &__catalog {
+    @include reset-btn;
+    @include icon-before('menu', 16px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    width: 234px;
+    height: 52px;
+    padding: 0 30px;
+    background: $c-blue-dark;
+    white-space: nowrap;
+
+    &::after {
+      content: '';
+      @include icon('catalog-arrow', 16px);
+      margin-left: auto;
+    }
+
+    &[aria-expanded='true']::after { transform: rotate(180deg); }
+
+    @include hover { background: #032a73; }
+  }
+
+  &__list {
+    display: flex;
+    gap: 50.6px;
+    margin-left: 77px;
+    white-space: nowrap;
+  }
+
+  &__link {
+    @include hover { color: $c-yellow; }
+  }
+
+  &__sale {
+    @include icon-before('sale', 16px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    white-space: nowrap;
+    color: $c-yellow-sale;
+
+    @include hover { color: $c-white; }
+  }
+
+  @include until($bp-tablet) {
+    &__list { gap: 18px; margin-left: 20px; font-size: 13px; }
+    &__sale { font-size: 13px; }
+  }
+
+  @include until($bp-tablet-small) {
+    &__catalog { width: 200px; padding: 0 18px; }
+    &__list { gap: 12px; margin-left: 12px; font-size: 12px; }
+    &__sale { gap: 0; font-size: 0; }
+  }
+
+  @include until($bp-mobile) {
+    &__inner { padding: 0; }
+
+    &__catalog {
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      height: 36px;
+      padding: 0;
+      background: none;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+
+      &::before { display: none; }
+      @include hover { background: none; }
+    }
+
+    &__catalog::after { margin-left: 0; }
+    &__list, &__sale { display: none; }
+  }
+}
+
+.menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+  height: 590px;
+  background: rgba($c-text, 0.55);
+
+  &[hidden] { display: none; }
+
+  &__inner {
+    width: 100%;
+    max-width: $container;
+    height: 590px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 320px 1fr;
+  }
+
+  &__col {
+    padding: 16px 0;
+
+    &--main { background: $c-dark; }
+    &--sub { background: $c-text; }
+    &--links { padding: 30px 78px; background: $c-bg; }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 34px;
+    padding: 0 30px;
+    color: $c-white;
+
+    &::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border: solid currentColor;
+      border-width: 1.5px 1.5px 0 0;
+      transform: rotate(45deg);
+    }
+
+    &--active { background: $c-blue; }
+    @include hover { background: $c-blue; }
+  }
+
+  &__title { margin-bottom: 24px; font-size: 32px; line-height: 1.2; }
+
+  &__link {
+    display: block;
+    padding: 5px 0;
+    color: $c-muted;
+
+    @include hover { color: $c-blue; }
+  }
+
+  &__back { display: none; }
+
+  @include until($bp-mobile) {
+    height: auto;
+
+    &__inner {
+      position: relative;
+      grid-template-columns: 1fr;
+      height: auto;
+      min-height: 590px;
+      background: $c-dark;
+    }
+
+    &__col--sub, &__col--links { display: none; }
+    &__col--main { padding: 20px 0; }
+    &__col--main &__item { padding: 0 68px; }
+    &__col--sub &__item { padding: 0 30px; }
+    &__col--links { padding: 30px; }
+    &__title { font-size: 28px; }
+
+    &__back {
+      @include reset-btn;
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 3;
+      width: 38px;
+      height: 40px;
+      background: $c-bg url('#{$img}/icons/back.svg') center / 16px no-repeat;
+    }
+
+    &--level-2 &__back, &--level-3 &__back { display: block; }
+
+    &--level-2 &__col--sub,
+    &--level-3 &__col--sub,
+    &--level-3 &__col--links {
+      display: block;
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      left: 38px;
+      right: 0;
+    }
+
+    &--level-3 &__inner { background: $c-text; }
+  }
+}

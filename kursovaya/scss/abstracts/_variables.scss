@@ -1,0 +1,31 @@
+$c-blue: #0a4ecb;
+$c-blue-dark: #04358f;
+$c-blue-light: #3a7bf5;
+$c-blue-link: #4788ff;
+$c-orange: #f04716;
+$c-yellow: #ffc62f;
+$c-yellow-sale: #fffa2f;
+$c-text: #36383f;
+$c-muted: #6e7284;
+$c-pale: #a3a6b2;
+$c-bg: #f4f5f8;
+$c-line: #dedfe7;
+$c-white: #fff;
+$c-dark: #1d1e22;
+$c-darker: #111112;
+
+
+$font: 'Montserrat', Arial, sans-serif;
+$container: 1180px;
+$radius: 12px;
+$grad-accent: linear-gradient(90deg, $c-orange, $c-yellow);
+$shadow-hover: 0 15px 25px rgba(48, 63, 115, 0.15);
+
+
+$bp-wide: 1331px;
+$bp-tablet: 1219px;
+$bp-tablet-small: 999px;
+$bp-mobile: 767px;
+
+
+$img: '../img';

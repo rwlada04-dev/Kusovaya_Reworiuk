@@ -1,0 +1,58 @@
+@use '../abstracts' as *;
+
+.not-found {
+  @include container;
+  @include card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  padding: 80px 20px;
+  text-align: center;
+
+  &__code {
+    font-size: 160px;
+    line-height: 1;
+    font-weight: 900;
+    background: $grad-accent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  &__title {
+    margin-top: 20px;
+    font-size: 40px;
+    line-height: 49px;
+    font-weight: 900;
+    color: $c-blue;
+  }
+
+  &__text {
+    width: 440px;
+    max-width: 100%;
+    margin-top: 18px;
+  }
+
+  &__btn {
+    @include center;
+    width: max-content;
+    height: 58px;
+    margin-top: 36px;
+    padding: 0 36px;
+    border-radius: $radius;
+    background: $grad-accent;
+    font-weight: 600;
+    color: $c-white;
+
+    @include hover { filter: brightness(1.08); }
+  }
+
+  @include until($bp-mobile) {
+    padding: 50px 20px;
+
+    &__code { font-size: 100px; }
+    &__title { font-size: 22px; line-height: 30px; }
+    &__btn { height: 50px; margin-top: 28px; }
+  }
+}

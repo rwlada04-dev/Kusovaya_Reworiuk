@@ -1,0 +1,168 @@
+@use '../abstracts' as *;
+
+.subscribe {
+  background: $c-blue;
+  color: $c-white;
+  line-height: normal;
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: flex-start;
+    height: 232px;
+  }
+
+  &__info { width: 600px; padding-top: 75px; }
+  &__title { margin-bottom: 6px; font-size: 26px; line-height: 32px; font-weight: 700; white-space: nowrap; }
+  &__text { width: 527px; font-size: 18px; }
+  &__form { display: flex; gap: 20px; padding-top: 84px; }
+
+  &__input {
+    width: 383px;
+    height: 64px;
+    padding: 0 30px;
+    border: 0;
+    border-radius: $radius;
+    background: $c-blue-dark;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: $c-white;
+
+    &::placeholder { color: $c-line; }
+  }
+
+  &__btn {
+    @include reset-btn;
+    width: 177px;
+    height: 64px;
+    border-radius: $radius;
+    background: $c-yellow;
+    font-size: 15px;
+    font-weight: 600;
+    color: $c-dark;
+
+    @include hover { background: #ffb300; }
+  }
+
+  @include until($bp-tablet) {
+    &__inner {
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    &__info { width: auto; padding-top: 0; }
+    &__title { white-space: normal; }
+    &__text { width: auto; max-width: 527px; }
+    &__form { padding-top: 0; }
+    &__input { width: 340px; }
+  }
+
+  @include until($bp-mobile) {
+    &__inner { align-items: stretch; height: auto; padding-top: 40px; padding-bottom: 40px; }
+    &__form { flex-direction: column; gap: 12px; }
+    &__input, &__btn { width: 100%; }
+  }
+}
+
+.footer {
+  color: $c-white;
+
+  &__main { background: $c-dark; }
+
+  &__inner {
+    @include container;
+    display: grid;
+    grid-template-columns: 400px 580px 1fr;
+    height: 478px;
+    padding-top: 100px;
+  }
+
+  &__logo { display: none; }
+
+  &__title {
+    margin-bottom: 22px;
+    font-size: 25px;
+    line-height: 24px;
+    font-weight: 300;
+    letter-spacing: 1.25px;
+  }
+
+  &__list { display: grid; grid-template-columns: 210px 1fr; }
+
+  &__link {
+    display: block;
+    padding: 0 10px;
+    line-height: 40px;
+
+    @include hover { color: $c-yellow; }
+  }
+
+  &__text {
+    padding: 0 10px;
+
+    & + & { margin-top: 16px; }
+
+    &--address { width: 198px; padding-top: 8px; color: $c-yellow; }
+    &--phone { font-weight: 600; }
+    &--hint { color: $c-pale; }
+  }
+
+  &__bottom { background: $c-darker; }
+
+  &__bottom-inner {
+    @include container;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 120px;
+    color: $c-line;
+  }
+
+  &__bottom-logo { width: 185px; height: 43px; margin-top: 39px; }
+  &__copy { margin-top: 48px; }
+
+  @include until($bp-tablet) {
+    &__inner { grid-template-columns: 1fr 1.7fr 1fr; gap: 20px; height: auto; padding-top: 60px; padding-bottom: 50px; }
+    &__list { grid-template-columns: 1fr 1fr; }
+  }
+
+  @include until($bp-mobile) {
+    &__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      padding-top: 50px;
+      padding-bottom: 30px;
+      text-align: center;
+    }
+
+    &__logo { display: block; width: 185px; margin-bottom: 10px; }
+    &__column--contacts { order: 1; }
+    &__list { grid-template-columns: 1fr; }
+    &__text--address { width: auto; }
+    &__bottom-inner { justify-content: center; height: 100px; }
+    &__bottom-logo { display: none; }
+    &__copy { margin-top: 38px; }
+  }
+}
+
+.social {
+  display: flex;
+  margin-top: 5px;
+  padding-left: 4px;
+
+  &__link {
+    @include center;
+    width: 40px;
+    height: 40px;
+
+    @include hover { opacity: 0.8; }
+  }
+
+  &__icon { width: 28px; height: 28px; }
+
+  @include until($bp-mobile) { justify-content: center; padding-left: 0; }
+}
